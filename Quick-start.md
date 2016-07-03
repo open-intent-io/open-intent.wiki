@@ -53,9 +53,15 @@ And the Javascript snippet to handle the order:
 
     module.exports = {
         "#get_food_type": function(intentVariables, sessionId, next) {
-            next();
+            var replyVariables['0'] = intentVariables['food_type0'];
+          	food_type = intentVariables['food_type0'];
+            next(replyVariables);
         },
         "#confirm": function(intentVariables, sessionId, next) {
-            next();
+            if(food_type == 'pizza') {
+                replyVariables['0'] = '8';
+            }
+            replyVariables['0'] = '5';
+            next(replyVariables);
         }
     }
