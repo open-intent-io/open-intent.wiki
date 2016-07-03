@@ -5,10 +5,10 @@ We've developed **open-intent** to provide a powerful open-source framework to c
 **Open-intent** is for you if you are either a bot creator or a developer interested in NLPs. Please follow the section that corresponds to your profile.
 
 
-## I want to create my bot
+## I want to create my bot right away.
 
 Let see what we can do together, follow this link.
 
-## I want to know more about the framework
+## I want to know more about the framework.
 
 We will help you understand what the framework is made of in details and what is to come. Please follow this link. 
