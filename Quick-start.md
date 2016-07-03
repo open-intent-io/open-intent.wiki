@@ -32,7 +32,7 @@ Here is the script you would write to handle the given use case. We will go into
 
 The dictionary of entities is the following:
     
-        {
+    {
         "entities": {
             "greetings": {
                 "hello": ["hi", "yep", "yo", "hey"]
