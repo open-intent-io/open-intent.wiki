@@ -7,7 +7,7 @@ We've developed **open-intent** to provide a powerful open-source framework to c
 
 ## I want to create my bot right away.
 
-Let see what we can do together, follow this link.
+Let see what we can do together, follow this [link](https://github.com/open-intent-io/open-intent/wiki/Quick-start).
 
 ## I want to know more about the framework.
 
