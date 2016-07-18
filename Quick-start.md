@@ -30,3 +30,23 @@ You're done with the default bot? Let's continue.
 
 ## Implementing the time chatbot
 
+A chatbot is like a child to who you teach life. He does not know anything at the beginning but with your help he is gonna be smart and able to handle a whole conversation with your users.
+
+First, we must teach him the concepts he will handle. In our case, we will teach him only three fairly simple concepts: greetings, time and question. That way, the bot will be able to say hello to your user and gives the time when the user asks.
+
+Go to time_chatbot/res and replace the content of the file "dictionary.json" with the following:
+
+    { 
+        "entities": 
+        { 
+            "greetings": { 
+                "Hello": ["Hi", "Hey", "What's up"] 
+            },
+            "time": {
+                "time": []
+            },
+            "question": {
+         	"what": [] 
+            }
+        } 
+    }
