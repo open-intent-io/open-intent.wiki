@@ -13,7 +13,7 @@ To install open-intent chatbot editor, just type:
 
 Then create your chatbot called "time_chatbot" with the following command.
 
-    open-intent project create time_chatbot"
+    open-intent project create time_chatbot
 
 This will create a skeleton project in the time_chatbot/directory that contains all necessary files for you to start editing the bot with our specifications (we call it the bot model).
 
