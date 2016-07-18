@@ -1,4 +1,4 @@
-A chatbot is a robot that interacts with your user. To do that, he needs to know how to do it. The model describes the expected interactions the bot may have with the user. 
+A chatbot is a robot that interacts with your user. For that, he needs to know how to do it. The model describes the expected interactions the bot may have with the user. 
 
 Let say you are creating a bot that tells you what time it is. He needs to know what "time" means, right? And when he knows what time is, he needs to handle a conversation around "time". Those two parts are described in what we call the dictionary and the OIML (standing for Open-Intent Markup Language).
 
