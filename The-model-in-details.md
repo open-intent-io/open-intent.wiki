@@ -1,0 +1,1 @@
+The model is the foundation of the framework.
