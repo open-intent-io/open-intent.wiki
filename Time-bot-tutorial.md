@@ -55,7 +55,7 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
 
 This is a dictionary of entities that the bot recognizes in a sentence. One entity can contain several words like "greetings" and each of them can have aliases like "Hi" and "Hey". You'll understand later the importance of those words and their differences.
 
-Have you noticed that the application restarted when you saved the file? The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes.
+_Have you noticed that the application restarted when you saved the file? The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes._
 
 ### Telling the stories
 
