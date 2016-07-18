@@ -32,6 +32,8 @@ You're done with the default bot? Let's continue.
 
 A chatbot is like a child to who you teach life. He does not know anything at the beginning but with your help he is gonna be smart and able to handle a whole conversation with your users.
 
+### Filling the dictionary
+
 First, we must teach him the concepts he will handle. In our case, we will teach him only three fairly simple concepts: greetings, time and question. That way, the bot will be able to say hello to your user and gives the time when the user asks.
 
 Replace the content of "time_chatbot/res/dictionary.json" with the following and save the file:
@@ -52,6 +54,8 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
     }
 
 You'll notice that the application restarted when you saved the file. The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes.
+
+### Telling the stories
 
 At this stage, there is something missing to test our bot: the interaction with the user (we call it the story). 
 Our bot will handle a single story which is: reply when the users say "hello" and gives him or her the current time when asked.
