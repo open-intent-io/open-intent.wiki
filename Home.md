@@ -1,6 +1,6 @@
 So, you are interested in bots, huh? Not as much as we are!
 
-We've developed **open-intent** to provide a powerful open-source framework to create chatbots in seconds. As of now, the framework provides features allowing your bot to cover a large spectrum of use cases.
+We have developed **open-intent** to provide a powerful open-source framework to create smart chatbots in seconds. As of now, the framework provides features allowing your bot to cover a large spectrum of use cases.
 
 **Open-intent** is for you if you are either a bot creator or a developer interested in NLPs. Please follow the section that corresponds to your profile so that you get the information that fits your needs.
 
@@ -9,6 +9,6 @@ We've developed **open-intent** to provide a powerful open-source framework to c
 
 Let see what we can do together, follow this [link](https://github.com/open-intent-io/open-intent/wiki/Quick-start).
 
-## I want to know more about the framework.
+## I want to know more about the framework and/or contribute.
 
 We will help you understand what the framework is made of in details and what is to come. Please follow this link. 
