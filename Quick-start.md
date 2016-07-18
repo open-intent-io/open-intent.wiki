@@ -60,4 +60,19 @@ You'll notice that the application restarted when you saved the file. The chatbo
 At this stage, there is something missing to test our bot: the interaction with the user (we call it the story). 
 Our bot will handle a single story which is: reply when the users say "hello" and gives him or her the current time when asked.
 
-The stories are represented in the Open-Intent Markup Language format (a.k.a. OIML) in the "time_chatbot/res/script.txt". 
+The stories are represented in the Open-Intent Markup Language format (a.k.a. OIML) in the "time_chatbot/res/script.txt".
+Replace the content of the file with the following script:
+
+    {
+    @root_state
+        -Hello
+            #greetings
+            *Be gentle, say hello!
+        -Hello, I'm Bob the bot and I can tell you what time it is if you ask.
+    @ask_time_state
+        -What time is it?
+            #telltime
+            *I don't understand what you mean...
+         -It is _.
+    @end_state
+    }
