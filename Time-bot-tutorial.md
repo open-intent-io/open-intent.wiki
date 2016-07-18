@@ -1,5 +1,3 @@
-# The time bot
-
 Ready to build your first bot?! Let's go!
 We are going to build a bot that gives the current time to your user.
 
