@@ -42,10 +42,11 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
         "entities": 
         { 
             "greetings": { 
-                "Hello": ["Hi", "Hey", "What's up"] 
+                "Hello": ["Hi", "Hey"]
+                "What's up": []
             },
             "time": {
-                "time": []
+                "time": [],
             },
             "question": {
                 "what": [] 
@@ -53,14 +54,17 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
         } 
     }
 
-You'll notice that the application restarted when you saved the file. The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes.
+This is a dictionary of entities that the bot recognizes in a sentence. One entity can contain several words like "greetings" and each of them can have aliases like "Hi" and "Hey". You'll understand later the importance of those words and their differences.
+
+Have you noticed that the application restarted when you saved the file? The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes.
 
 ### Telling the stories
 
-At this stage, there is something missing to test our bot: the interaction with the user (we call it the story). 
-Our bot will handle a single story which is: reply when the users say "hello" and gives him or her the current time when asked.
+At this stage, there is something missing to test our bot. What is missing is the descriptions of the interactions with the user (we call it the story). 
+Our time bot will handle a single story which is: reply when the users say "hello" and gives him or her the current time when asked.
 
 The stories are represented in the Open-Intent Markup Language format (a.k.a. OIML) in the "time_chatbot/res/script.txt".
+
 Replace the content of the file with the following script:
 
     {
@@ -77,19 +81,22 @@ Replace the content of the file with the following script:
     @end_state
     }
 
-Now, you can test your bot in the IRC client since the model of the interaction with the user is done.
-Let's have a little dive in OIM the script to discover and understand the various features of the framework.
+You can then test your bot with the IRC client since the model of the interaction with the user is done.
+
+Now, let's have a little dive in the OIML script to discover and understand the various features of the framework.
 
 #### Intents
 
-The script contains one story between brackets. A story is a succession of user intents ("Hello" and "What time is it?"), bot replies ("Hello, I'm Bob...", "It is _") and actions that we'll discover later. An intent is an ordered list of entities defined in the dictionary. The first intent contains one entity "Hello" and the second contains two entities "what" and "time". They represent greetings and a request from the user to get the current time. The aim of entity based intent detection is to detect the intent in a sentence without knowing anything about the syntax of the sentence but instead finding combination of words which is fairly simple and fast with computers.
+The script contains one story between brackets. A story is a succession of user intents ("Hello" and "What time is it?"), bot replies ("Hello, I'm Bob...", "It is _") and actions that we'll discover later. An intent is an ordered list of entities defined in the dictionary. 
 
-Intents and replies are starting with a dash.
+The first intent in our example contains one entity "hello" and the second contains two entities "what" and "time". They represent greetings and a request from the user to get the current time. The aim of entity based intent detection is to detect the intent in a sentence without knowing anything about the syntax of the sentence but instead finding combination of words which is fairly simpler and faster for computers.
+
+Note that intents and replies are starting with a dash.
     -Hello
 
 #### Fallback replies
 
-There are some scenarii in which the bot does not understand the user intent (does not the combination of entities representing an intent). In such a case, we would like our bot to reply something anyway to tell the user he did not understand. This is the aim of fallback replies that starts with a star like a matcher 'all'.
+There are some scenarii in which the bot does not understand the user intent (does not find the combination of entities representing the intent). In such a case, we would like our bot to reply something anyway to tell the user he did not understand. This is the aim of fallback replies that starts with a star like a matcher 'all'.
 
     *Be gentle, say hello!
 
@@ -97,13 +104,13 @@ Try to type "Where are you?" and the bot should reply "Be gentle, say hello!"
 
 #### State annotations
 
-In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories depending on the user intents. Let say the user have two choices "yes" or "no", there might be two stories depending on his or her answer. We try this by the end of this tutorial.
+In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories depending on the user intents. Let say the user has two choices "yes" or "no", there might be two stories depending on his or her answer. We will try this feature by the end of the tutorial.
 
 #### Reply variables and user commands
 
-Have you noticed the ${0} while chatting whereas you were exepecting the current time? This is called a reply variable. The placeholder _ declares a reply variable that the chatbot must fill with the current time. To do that, the bot must compute this current time with a user defined command.
+Have you noticed the ${0} while chatting with your bot whereas you were exepecting the current time? This is called a reply variable. The placeholder _ declares a reply variable that the chatbot must fill with the current time. To do that, the bot must compute this current time with a user defined command.
 
-Copy and paste the following piece of Javascript in time_chatbot/res/user_commands.js
+Copy and paste the following piece of Javascript code in time_chatbot/res/user_commands.js
 
     function getDateTime() {
         return new Date().toString().substring(16,24);
@@ -120,6 +127,13 @@ Copy and paste the following piece of Javascript in time_chatbot/res/user_comman
 Now, try asking the current time and it should work as expected.
 
 The user commands have two roles. They make the link with your business and fill in reply variables.
-In this example, the command with ID "#telltime" referenced in the script is called when the intent with entity ["question", "time"] is found. In the Javascript function, the variable '0' is filled with the current time. There can be as many reply variables as you wish in the reply template. 
-Note that the variable names are incremented so that the second variable will have name '1'.
-The variable "intentVariables" contains informations about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases).
+In this example, the command with ID "#telltime" referenced in the OIML script is called when the intent with entity ["question", "time"] is found. 
+
+In the Javascript function, the variable '0' is filled with the current time. Note that there can be as many reply variables as you wish in the reply template. The variable names are incremented so that the second variable would have name '1'.
+The variable **intentVariables** contains information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases).
+
+We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi words entities, regexp entities, REST user commands, etc.
+
+### Model with multiple stories
+
+As promised, we'll finish this tutorial with an example of model containing several stories to show you how powerful is the framework. Let's start.
