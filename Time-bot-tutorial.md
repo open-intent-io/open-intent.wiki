@@ -1,4 +1,5 @@
 Ready to build your first bot?! Let's go!
+
 We are going to build a bot that gives the current time to your user.
 
 ## Installing open-intent with npm
@@ -132,6 +133,6 @@ The variable **intentVariables** contains information about the detected intent 
 
 We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi words entities, regexp entities, REST user commands, etc.
 
-### Model with multiple stories
+## Model with multiple stories
 
 As promised, we'll finish this tutorial with an example of model containing several stories to show you how powerful is the framework. Let's start.
