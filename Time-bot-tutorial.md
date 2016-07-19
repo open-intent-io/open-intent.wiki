@@ -49,6 +49,9 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
             },
             "question": {
                 "what": [] 
+            },
+            "name": {
+                "name": []
             }
         } 
     }
@@ -71,7 +74,7 @@ Replace the content of the file with the following script:
         -Hello
             #greetings
             *Be gentle, say hello!
-        -Hello, I'm Bob the bot and I can tell you what time it is if you ask.
+        -Hello, I can tell you what time it is if you ask.
     @ask_time_state
         -What time is it?
             #telltime
@@ -103,7 +106,18 @@ Try to type "Where are you?" and the bot should reply "Be gentle, say hello!"
 
 #### State annotations
 
-In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories depending on the user intents. Let say the user has two choices "yes" or "no", there might be two stories depending on his or her answer. We will try this feature by the end of the tutorial.
+In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories depending on the user intents. Let say the user has two choices "yes" or "no", there might be two stories depending on his or her answer. Let's try this feature by appending the following story to the script.
+
+    {
+    @ask_name_state
+        -What is your name?
+            #tellname
+            *I don't understand what you mean...
+         -My name is Bob.
+    @end_state
+    }
+
+After you said hello to the, you can either ask the current time or its name. Great, uh?
 
 #### Reply variables and user commands
 
