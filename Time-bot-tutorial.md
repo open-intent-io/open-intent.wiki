@@ -146,7 +146,7 @@ In the Javascript function, the variable '0' is filled with the current time. No
 
 #### Intent variables
 
-The variable **intentVariables** is dictionary filled by the framework containing information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases). The key is the entity with a number as suffix and the value is the text that has been detected.
+The variable **intentVariables** is a dictionary filled by the framework that containins information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases). The keys are the entities with incremented number as suffix and the value is the text that has been detected.
 
 
 We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi-words entities, regexp entities, REST user commands and a lot more to come. 
