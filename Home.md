@@ -11,4 +11,6 @@ Let see what we can do together, follow this [link](https://github.com/open-inte
 
 ## I want to know more about the framework and/or contribute.
 
-We will help you understand what the framework is made of in details and what is to come. Please follow this link. 
+We will help you understand what the framework is made of in details and what is to come.
+
+This section is still under construction. If you have specific request in the meantime, please send your question to **open.intent.io@gmail.com**.
