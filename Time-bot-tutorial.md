@@ -143,7 +143,11 @@ The user commands have two roles. They make the link with your business and fill
 In this example, the command with ID "#telltime" referenced in the OIML script is called when the intent with entity ["question", "time"] is found. 
 
 In the Javascript function, the variable '0' is filled with the current time. Note that there can be as many reply variables as you wish in the reply template. The variable names are incremented so that the second variable would have name '1'.
-The variable **intentVariables** contains information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases).
+
+#### Intent variables
+
+The variable **intentVariables** is dictionary filled by the framework containing information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases). The key is the entity with a number as suffix and the value is the text that has been detected.
+
 
 We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi-words entities, regexp entities, REST user commands and a lot more to come. 
 
