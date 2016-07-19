@@ -131,8 +131,5 @@ In this example, the command with ID "#telltime" referenced in the OIML script i
 In the Javascript function, the variable '0' is filled with the current time. Note that there can be as many reply variables as you wish in the reply template. The variable names are incremented so that the second variable would have name '1'.
 The variable **intentVariables** contains information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases).
 
-We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi words entities, regexp entities, REST user commands, etc.
+We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi-words entities, regexp entities, REST user commands and a lot more to come. So, stay tuned!
 
-## Model with multiple stories
-
-As promised, we'll finish this tutorial with an example of model containing several stories to show you how powerful is the framework. Let's start.
