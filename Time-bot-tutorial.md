@@ -41,11 +41,11 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
         "entities": 
         { 
             "greetings": { 
-                "Hello": ["Hi", "Hey"]
+                "Hello": ["Hi", "Hey"],
                 "What's up": []
             },
             "time": {
-                "time": [],
+                "time": []
             },
             "question": {
                 "what": [] 
@@ -75,7 +75,7 @@ Replace the content of the file with the following script:
             #greetings
             *Be gentle, say hello!
         -Hello, I can tell you what time it is if you ask.
-    @ask_time_state
+    @ask_state
         -What time is it?
             #telltime
             *I don't understand what you mean...
@@ -109,12 +109,12 @@ Try to type "Where are you?" and the bot should reply "Be gentle, say hello!"
 In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories depending on the user intents. Let say the user has two choices "yes" or "no", there might be two stories depending on his or her answer. Let's try this feature by appending the following story to the script.
 
     {
-    @ask_name_state
+    @ask_state
         -What is your name?
             #tellname
             *I don't understand what you mean...
          -My name is Bob.
-    @end_state
+    @ask_state
     }
 
 With that story, you can now either ask the current time or the name of the bot. Great, uh?
