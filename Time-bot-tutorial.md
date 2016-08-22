@@ -2,47 +2,37 @@ Ready to build your first bot?! Let's go!
 
 We are going to build a bot that gives the current time to your users.
 
-## Installing open-intent with npm
-
-To install open-intent chatbot editor, just type:
-
-    npm install -g open-intent
-
 ## Create the chatbot
 
-Then create your chatbot called "time_chatbot" with the following command.
+We will create your chatbot called "time_chatbot" with the following command.
 
-    open-intent project create time_chatbot
+    docker run -v $(pwd)/time_chatbot:/app -it open-intent
 
-This will create a skeleton project in the time_chatbot/directory that contains all necessary files for you to start editing the bot with our specifications (we call it the bot model).
+This will create a directory called **time_chatbot** on your host. This directory contains all necessary files for you to start editing the bot with our specifications (we call it the bot model) and the configuration for the various platforms. In this tutorial we only cover the model part. If you want to see how to plug your chatbot to messenger, please follow this [link](#messenger)
 
-## Starting the chatbot
+## Playing with initial bot
 
-Once the chatbot is created, we must start it with:
+When you first run the command, docker creates the *time_chatbot* directory and initialize the bot model inside it. Then the chatbot starts and you can start typing in the console to test it right away.
+Just say "hello" and you should start chatting.
 
-    open-intent project start time_chatbot
-
-This will start the chatbot and an IRC client so that you can chat with it and test it, right away.
-Just say "hello" and you should start chatting with the default bot.
-
-You're done with the default bot? Let's continue.
+Are you done with the default bot? Let's continue.
 
 ## Implementing the time chatbot
 
-A chatbot is like a child to who you teach life. He does not know anything at the beginning but with your help he is gonna be smart and able to handle a whole conversation with your users.
+A chatbot is like a child to who you teach life. He does not know anything about your business at the beginning but with your help he is gonna be smarter and able to handle a whole conversation with your users.
 
 ### Filling the dictionary
 
-First, we must teach him the concepts he will handle. In our case, we will teach him only three fairly simple concepts: greetings, time and question. That way, the bot will be able to say hello to your user and gives the time when the user asks.
+First, we must teach him the concepts of your business he will handle. In our case, we will teach him only three fairly simple concepts: *greetings*, *time* and *question*. That way, the bot will be able to say hello to your user and gives the time when the user asks it.
 
-Replace the content of "time_chatbot/res/dictionary.json" with the following and save the file:
+Replace the content of "time_chatbot/res/dictionary.json" with the following snippet and save the file:
 
     { 
         "entities": 
         { 
             "greetings": { 
-                "Hello": ["Hi", "Hey"],
-                "What's up": []
+                "Hello": ["Hi"],
+                "Hey": []
             },
             "time": {
                 "time": []
@@ -56,7 +46,7 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following and
         } 
     }
 
-This is a dictionary of entities that the bot recognizes in a sentence. One entity can contain several words like "greetings" and each of them can have aliases like "Hi" and "Hey". You'll understand later the importance of those words and their differences.
+This is a dictionary of what we call entities in the world of chatbots. Those entities are the founding principles of entity-based chatbots. One entity is a set of one or several words. For example, the entity "greetings" has two words "Hello" and "What's up" and each of them can have aliases like "Hi" and "Hey". You'll understand later the importance of those words and their differences.
 
 _Have you noticed that the application restarted when you saved the file? The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes._
 
