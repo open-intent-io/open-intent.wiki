@@ -11,8 +11,12 @@ To do make your bot accessible by Facebook, open the configuration file yourchat
 Now, you chatbot is accessible from the outside via localhost:5000. Unfortunately this will not be sufficient to be contacted at home by Facebook because you probably are behind a firewall either on your machine or somewhere in your home network.
 **Ngrok** is a simple tunnel solution to bypass this issue but you must be careful while using it. We advise you to only use the free version for testing and for a small period of time. Indeed, with this tunnel your computer will be accessible by anyone who access the randomly generated URL you'll get from the *ngrok* service.
 
-To deploy ngrok you can download the binary from the [website](https://ngrok.com/download) or use "npm install -g ngrok" that will install the binary for you. Once done, type "ngrok http 5000" and you'll get a screen like this one
+To deploy *ngrok* you can download the binary from the [website](https://ngrok.com/download) or use "npm install -g ngrok" that will install the binary for you. Once done, type "ngrok http 5000" and you'll see the following screen that informs you that your port 5000 on localhost is accessible via **https://cd33c0c4.ngrok.io** from the outside world.
 
 <p align="center">
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/ngrok.png" alt="Ngrok"/>
 </p>
+
+# Configure Facebook to redirect messages to your chatbot.
+
+
