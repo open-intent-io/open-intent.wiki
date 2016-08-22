@@ -24,6 +24,8 @@ and you'll see the following screen that informs you that your port 5000 on loca
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/ngrok.png" alt="Ngrok"/>
 </p>
 
+
+
 # Prepare your Facebook App to redirect messages to your chatbot.
 
 Facebook requires you create a Facebook page that will be the identity of your bot. You can do it from your facebook account.
@@ -40,7 +42,9 @@ And then go to the Facebook developer page at https://developers.facebook.com to
 
 When you are done you have everything you need to set everything up with your bot.
 
-# Plug your Facebook App with your bot.
+
+
+# Subcribe to a webhook from Facebook.
 
 To plug your bot you need to subscribe to a webhook so that your user messages comes to the bot via your **ngrok** tunnel.
 
@@ -54,7 +58,7 @@ Add a subscription to a page and configure the webhook with your ngrok URL follo
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/subscribe_webhook.png" alt="Subscribe to webhook"/>
 </p>
 
-# Configure the bot
+# Connect the open-intent bot to your Facebook App
 
 Once everything is ok, open mychatbot/config/messenger/default.json. There are 3 entries you need to fill in.
 MESSENGER_VALIDATION_TOKEN is the token you set in the subscription.
