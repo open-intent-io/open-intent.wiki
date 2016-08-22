@@ -2,7 +2,7 @@ So, you are interested in bots, huh? Not as much as we are!
 
 We have developed **open-intent** to provide a powerful open-source framework to create smart chatbots in seconds. As of now, the framework provides features allowing your bot to cover a large spectrum of use cases.
 
-**Open-intent** is for you if you are either a bot creator or a developer interested in NLPs. Please follow the section that corresponds to your profile so that you get the information that fits your needs.
+**open-intent** is for you if you are either a bot creator or a developer interested in NLPs. Please follow the section that corresponds to your profile so that you get the information that fits your needs.
 
 
 ## I want to create my bot right away.
