@@ -35,5 +35,18 @@ Facebook requires you create a Facebook page that will be the identity of your b
 And then go to the Facebook developer page at https://developers.facebook.com to create a new app.
 
 <p align="center">
+  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/create_fb_app.png" alt="Create Facebook app"/>
+</p>
+
+When you are done you have everything you need to set everything up with your bot.
+
+# Plug your Facebook App with your bot.
+
+To plug your bot you need to subscribe to a webhook so that your user messages comes to the bot via your **ngrok** tunnel. Subscribe a page and configure the webhook with your ngrok URL followed by /messenger/chat as in the example. While subscribing, Facebook asks you to set a token. You can type anything you want as long as you remember it because we'll need it in a few minutes.
+
+<p align="center">
+  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/subscribe_webhook.png" alt="Subscribe to webhook"/>
+
+<p align="center">
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/fb_app.png" alt="Create Facebook app"/>
 </p>
