@@ -1,5 +1,9 @@
 In this tutorial, we'll go through the entire process to plug your bot to Messenger.
 
+<p align="center">
+  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/facebook.png" alt="Facebook"/>
+</p>
+
 # Make your host accessible by Facebook
 
 To do make your bot accessible by Facebook, open the configuration file yourchatbot/config/general.json. You see that the port that Facebook will try to use is 5000. You thus need to map this port to any port of your host with docker. You can bind it to the same port on the host with the following command line:
