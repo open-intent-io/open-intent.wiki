@@ -54,7 +54,23 @@ Add a subscription to a page and configure the webhook with your ngrok URL follo
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/subscribe_webhook.png" alt="Subscribe to webhook"/>
 </p>
 
+# Configure the bot
+
+Once everything is ok, open mychatbot/config/messenger/default.json. There are 3 entries you need to fill in.
+MESSENGER_VALIDATION_TOKEN is the token you set in the subscription.
+
+MESSENGER_APP_SECRET is in the dashboard page.
 
 <p align="center">
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/fb_app.png" alt="Create Facebook app"/>
 </p>
+
+And MESSENGER_PAGE_ACCESS_TOKEN is in the Messenger page accessible from the **Facebook** menu.
+
+<p align="center">
+  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/page_access_token.png" alt="Facebook page access token"/>
+</p>
+
+Also make sure that your page is subscribed in the webhook section.
+
+You're bot is now configured to work on Messenger. You can easily talk to it from the Facebook page to test.
