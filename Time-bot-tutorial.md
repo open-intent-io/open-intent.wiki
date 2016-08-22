@@ -30,32 +30,32 @@ Replace the content of "time_chatbot/res/dictionary.json" with the following sni
     { 
         "entities": 
         { 
-            "greetings": { 
+            "@greetings": { 
                 "Hello": ["Hi"],
                 "Hey": []
             },
-            "time": {
+            "@time": {
                 "time": []
             },
-            "question": {
+            "@question": {
                 "what": [] 
             },
-            "name": {
+            "@name": {
                 "name": []
             }
         } 
     }
 
-This is a dictionary of what we call entities in the world of chatbots. Those entities are the founding principles of entity-based chatbots. One entity is a set of one or several words. For example, the entity "greetings" has two words "Hello" and "What's up" and each of them can have aliases like "Hi" and "Hey". You'll understand later the importance of those words and their differences.
+This is a dictionary of what we call entities in the world of chatbots. Those entities are the founding principles of entity-based chatbots. One entity is a set of one or several words. For example, the entity "greetings" has two words "Hello" and "Hey" and each of them can have aliases like "Hi". You'll understand later the importance of those words and their differences.
 
-_Have you noticed that the application restarted when you saved the file? The chatbot project is watching the model files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes._
+_Have you noticed that the application restarted when you saved the file? The chatbot is watching the model and configuration files and restart when one of them is modified so that the changes are automatically applied and you can test your bot right after the changes._
 
 ### Telling the stories
 
 At this stage, there is something missing to test our bot. What is missing is the descriptions of the interactions with the user (we call it the story). 
-Our time bot will handle a single story which is: reply when the users say "hello" and gives him or her the current time when asked.
+Our time bot will handle a single story. He replies when the users say "hello" and gives him or her the current time when asked.
 
-The stories are represented in the Open-Intent Markup Language format (a.k.a. OIML) in the "time_chatbot/res/script.txt".
+The stories are written with the Open-Intent Markup Language format (a.k.a. OIML) in the "time_chatbot/res/script.txt".
 
 Replace the content of the file with the following script:
 
@@ -73,22 +73,24 @@ Replace the content of the file with the following script:
     @end_state
     }
 
-You can then test your bot with the IRC client since the model of the interaction with the user is done.
+You can then test your bot with the IRC client since the bot model is done.
 
 Now, let's have a little dive in the OIML script to discover and understand the various features of the framework.
 
 #### Intents
 
-The script contains one story between brackets. A story is a succession of user intents ("Hello" and "What time is it?"), bot replies ("Hello, I'm Bob...", "It is _") and actions that we'll discover later. An intent is an ordered list of entities defined in the dictionary. 
+The script contains one story between brackets. A story is a succession of user intents, bot replies and actions that we'll discover later. It is very important that you keep in mind that an intent is an ordered list of entities defined in the dictionary. 
 
-The first intent in our example contains one entity "hello" and the second contains two entities "what" and "time". They represent greetings and a request from the user to get the current time. The aim of entity based intent detection is to detect the intent in a sentence without knowing anything about the syntax of the sentence but instead finding combination of words which is fairly simpler and faster for computers.
+The first intent in our example contains one entity "hello" and the second contains two entities "what" and "time". They represent greetings and a request from the user to get the current time. The aim of entity-based intent detection is to detect the intent in a sentence without knowing anything about the syntax of the sentence . Instead, the bot will try to match the words one by one with entities defined in the dictionary. And when the ordered list of entities is found, the chatbot knows he must trigger the associated action. 
+
+For instance, "What time is it?" is an intent made of two entities ["@question", "@times"]. Thus when the bot find "what" and "time" in this order in a sentence from the user, he knows the user wanted to get the current time and trigger the action "#telltime".
 
 Note that intents and replies are starting with a dash.
     -Hello
 
 #### Fallback replies
 
-There are some scenarii in which the bot does not understand the user intent (does not find the combination of entities representing the intent). In such a case, we would like our bot to reply something anyway to tell the user he did not understand. This is the aim of fallback replies that starts with a star like a matcher 'all'.
+There are some scenarii in which the bot does not understand the user intent because he did not find any matching ordered list of entities. In such a case, we would like our bot to reply something anyway to tell the user he did not understand. This is the aim of fallback replies that starts with a star.
 
     *Be gentle, say hello!
 
@@ -96,7 +98,7 @@ Try to type "Where are you?" and the bot should reply "Be gentle, say hello!"
 
 #### State annotations
 
-In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories depending on the user intents. Let say the user has two choices "yes" or "no", there might be two stories depending on his or her answer. Let's try this feature by appending the following story to the script.
+In our test case, we only have one story but there can be as many stories as you wish. In that case, state annotations are useful to cross stories. Let say the user can either ask the current time or request the name of your bot. There might be two stories depending on the intent. Let's try this feature by appending the following story to the script.
 
     {
     @ask_state
@@ -107,11 +109,11 @@ In our test case, we only have one story but there can be as many stories as you
     @ask_state
     }
 
-With that story, you can now either ask the current time or the name of the bot. Great, uh?
+After greatings, you can now ask the name of the bot or the current time. Great, uh?
 
 #### Reply variables and user commands
 
-Have you noticed the ${0} while chatting with your bot whereas you were exepecting the current time? This is called a reply variable. The placeholder _ declares a reply variable that the chatbot must fill with the current time. To do that, the bot must compute this current time with a user defined command.
+Have you noticed the ${0} while chatting with your bot whereas you were exepecting the current time? This is called a reply variable. The placeholder _ declares a reply variable that the chatbot must fill with the current time. To do that, the bot must compute this current time with a user defined command in Javascript.
 
 Copy and paste the following piece of Javascript code in time_chatbot/res/user_commands.js
 
@@ -129,17 +131,17 @@ Copy and paste the following piece of Javascript code in time_chatbot/res/user_c
 
 Now, try asking the current time and it should work as expected.
 
-The user commands have two roles. They make the link with your business and fill in reply variables.
+The user commands have two roles. They make the link with your business and are used to fill reply variables with computed values.
 In this example, the command with ID "#telltime" referenced in the OIML script is called when the intent with entity ["question", "time"] is found. 
 
 In the Javascript function, the variable '0' is filled with the current time. Note that there can be as many reply variables as you wish in the reply template. The variable names are incremented so that the second variable would have name '1'.
 
 #### Intent variables
 
-The variable **intentVariables** is a dictionary filled by the framework that containins information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases). The keys are the entities with incremented number as suffix and the value is the text that has been detected.
+The variable **intentVariables** is a dictionary filled by the framework and contains information about the detected intent such as the entities of the intent and the words that matched (remember, an entity is a set of words each of them having aliases). The keys are the entities with incremented number as suffix and the value is the text that has been detected.
 
 
-We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi-words entities, regexp entities, REST user commands and a lot more to come. 
+We have seen how to create our first simple chabot. Yet, there are much more features to discover in the documentation like multi-words entities, regexp entities and a lot more to come.
 
 Have fun and stay tuned!
 
