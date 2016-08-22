@@ -26,4 +26,14 @@ and you'll see the following screen that informs you that your port 5000 on loca
 
 # Configure Facebook to redirect messages to your chatbot.
 
+Facebook requires you create a Facebook page that will be the identity of your bot. You can do it from your facebook account.
 
+<p align="center">
+  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/create_fb_page.png" alt="Create Facebook page"/>
+</p>
+
+And then go to the Facebook developer page at https://developers.facebook.com to create a new app.
+
+<p align="center">
+  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/fb_app.png" alt="Create Facebook app"/>
+</p>
