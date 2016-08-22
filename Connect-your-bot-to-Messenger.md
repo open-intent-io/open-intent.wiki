@@ -2,7 +2,7 @@ In this tutorial, we'll go through the entire process to plug your bot to Messen
 
 Once your bot is ready, you must ensure that your docker container publish the port you put in the configuration files.
 
-# Make your bot accessible by Facebook
+# Make your host accessible by Facebook
 
 To do make your bot accessible by Facebook, open the configuration file yourchatbot/config/general.json. You see that the port that Facebook will try to use is 5000. You thus need to map this port to any port of your host with docker. We can bind it to the same port on the host with the following command line:
 
@@ -24,7 +24,7 @@ and you'll see the following screen that informs you that your port 5000 on loca
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/ngrok.png" alt="Ngrok"/>
 </p>
 
-# Configure Facebook to redirect messages to your chatbot.
+# Prepare your Facebook App to redirect messages to your chatbot.
 
 Facebook requires you create a Facebook page that will be the identity of your bot. You can do it from your facebook account.
 
