@@ -8,8 +8,11 @@ To do make your bot accessible by Facebook, open the configuration file yourchat
 
     docker run -v $(pwd)/yourchatbot:/app -p 5000:5000 -it open-intent
 
-Now, you chatbot is accessible from the outside via localhost:5000. Unfortunately this will not be sufficient to be contacted at home by Facebook because you probably are behind a firewall either on your machine or somewhere in your home network.
-**Ngrok** is a simple tunnel solution to bypass this issue but you must be careful while using it. We advise you to only use the free version for testing and for a small period of time. Indeed, with this tunnel your computer will be accessible by anyone who access the randomly generated URL you'll get from the *ngrok* service.
+Now, you chatbot is accessible on your host on port 5000. 
+
+Unfortunately, this will not be sufficient for Facebook to contact your bot in most cases because you are probably behind a firewall either on your machine or somewhere in your network.
+
+_**ngrok** is a simple tunnel solution to bypass this issue but you must be careful while using it. We advise you to use the free version for testing only and for a small period of time. Indeed, with this tunnel your computer will be accessible by anyone who access the randomly generated URL you'll get from the *ngrok* service._
 
 To deploy **ngrok** you can download the binary from the [website](https://ngrok.com/download) or use "npm install -g ngrok" that will install the binary for you. Once done, type 
     
