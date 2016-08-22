@@ -46,11 +46,13 @@ To plug your bot you need to subscribe to a webhook so that your user messages c
 
 <p align="center">
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/fb_menu.png" alt="Facebook menu"/>
+</p>
 
 Add a subscription to a page and configure the webhook with your ngrok URL followed by **/messenger/chat** as in the example. While subscribing, Facebook asks you to set a token. You can type anything you want as long as you remember it because we'll need it in a few minutes.
 
 <p align="center">
   <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/subscribe_webhook.png" alt="Subscribe to webhook"/>
+</p>
 
 
 <p align="center">
