@@ -6,7 +6,7 @@ We are going to build a bot that gives the current time to your users.
 
 We will create your chatbot called "time_chatbot" with the following command.
 
-    docker run -v $(pwd)/time_chatbot:/app -it open-intent
+    docker run -v $(pwd)/time_chatbot:/app -it openintent/chatbot
 
 This will create a directory called **time_chatbot** on your host. This directory contains all necessary files for you to start editing the bot with our specifications (we call it the bot model) and the configuration for the various platforms. In this tutorial we only cover the model part. If you want to see how to plug your chatbot to messenger, please follow this [link](https://github.com/open-intent-io/open-intent/wiki/Connect-your-bot-to-Messenger).
 
