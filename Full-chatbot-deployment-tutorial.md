@@ -16,12 +16,14 @@ You eventually would like to connect your bot to messenger right?
 Let's pass the parameters to open-intent so it can interact with the facebook API:
 
 	open-intent project configure hello_world
-	//The command line interface guides you in specifying the different variables for the chatbot configuration
+	//The command line interface guides you in 
+        //specifying the different variables for the chatbot configuration
 
 Let's test our setup with the default example bot:
 
 	open-intent project start hello_world
-	//The chatbot opens a prompt so you can test it on the command line, and also listens up for http requests on port 8080
+	//The chatbot opens a prompt so you can test it on the command line, 
+        //and also listens up for http requests on port 8080
 
 Now we're ready to get down to business! 
 
@@ -77,8 +79,8 @@ Now that we've seen how to use the setup to build a very basic hello world bot,
 let's see how we can introduce real logic into our bot. 
 For that, let's build a bot that can answer two user requests: 
 
--the time of day
--the day of the week
+    -the time of day
+    -the day of the week
 
 for this task our dictionary will look like this :
 
@@ -150,13 +152,15 @@ for our example the action can be to get the time, so let's define it in our fil
 
 So what happens here is we define a function which takes three arguments: 
 
-	-intentVariables : these are the entities parsed in the sentence received by the bot. In our example, for the greeting, we would have 
+	-intentVariables : these are the entities parsed in the sentence 
+         received by the bot. In our example, for the greeting, we would have 
          "Hello" in intentVariables["@greeting0"].
 
-	-sessionId : The identifier for the user interacting with the chatbot. It is the messengerId in the case of facebook messenger.
+	-sessionId : The identifier for the user interacting with the chatbot. 
+         It is the messengerId in the case of facebook messenger.
 
-	-next: The function to call to insure that the chatbot knows the user_action finished. Especially useful when performing asynchronous 
-	actions, like querying a database.
+	-next: The function to call to insure that the chatbot knows the user_action finished. 
+         Especially useful when performing asynchronous actions, like querying a database.
 
 Now let's get back to our script.txt, we have to specify when our chatbot uses the action we defined above.
 Just place the action id between the user inquiry and the bot reply, and place the placeHolder "_" where you would like the first reply variable (replyvariables["0"])
@@ -224,7 +228,7 @@ project/res/user_actions.json:
 	    }
 	};
 
-project/res/script.txt
+project/res/script.txt:
 
 	{
 	@root_state
