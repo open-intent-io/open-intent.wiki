@@ -80,6 +80,7 @@ let's see how we can introduce real logic into our bot.
 For that, let's build a bot that can answer two user requests: 
 
     -the time of day
+
     -the day of the week
 
 for this task our dictionary will look like this :
@@ -211,9 +212,11 @@ project/res/user_actions.json:
 	    return new Date().toString().substring(16,24);
 	}
 
-	function getDay() {
-	    return new Date().toString().substring(16,24);
-	}
+	function getDayOfTheWeek() {
+	    var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+            var day = new Date().getDay();
+	    return days[day];
+        }
 
 	module.exports = {
 	    '#get_time': function(intentVariables, sessionId, next) {
@@ -223,7 +226,7 @@ project/res/user_actions.json:
 	    },
 	    '#get_day': function(intentVariables, sessionId, next) {
 		var replyVariables = {};
-		replyVariables['0'] = getDay();
+		replyVariables['0'] = getDayOfTheWeek();
 		next(replyVariables);
 	    }
 	};
