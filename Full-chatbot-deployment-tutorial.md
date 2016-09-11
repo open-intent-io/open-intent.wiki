@@ -46,7 +46,7 @@ A basic greeting interaction looks like this in OIML :
 This represents a simple bot which can greet the user saying "Hello Bob!" with a "Hi there!".
 The { and } delimit the scope of an interaction, and @start and @end markups define a state for the chatbot to be in;
 
-As is the chatbot is not functional, because it isn't mean to match exact sentences, but categories of words (entities) combined together (in intents).
+As is the chatbot is not functional, because it isn't meant to match exact sentences, but categories of words (entities) combined together (in intents).
 so for example if we know two types of greetings : "Hi", and "Hello",
 
 we can define an entity greeting in our dictionary as follows, and an entity for our bot name:
@@ -108,7 +108,7 @@ So let's see what a typical exchange with our bot would look like in oiml:
 	    -Hello
 	    -Hello, I can tell you what time it is if you ask.
 	    -What time is it?
-	    -It is _.
+	    -It is now.
 	@end_state
 	}
 
