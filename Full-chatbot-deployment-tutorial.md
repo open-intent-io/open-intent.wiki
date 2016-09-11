@@ -132,7 +132,7 @@ We have to branch after the first exchange, and describe another interaction, wh
 	@end_state
 	}
 
-Okay. For now our bot can only reply with the hardcoded sentences that we provide him, not very useful is it?
+Okay. For now our bot can only reply with the hardcoded sentences that we provide him, not very useful, is it?
 To provide dynamic data into our replies, we have to call actions, described in the file 
 
 	project/res/user_defined_actions.js
