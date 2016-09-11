@@ -180,9 +180,9 @@ to be replaced :
 	@end_state
 	}
 
-if we add the day functionality our three files now look like this:
+if we add the day functionality our three files now look like 
 
-	project/res/dictionary.json:
+project/res/dictionary.json:
 
 	{ 
 	    "entities": 
@@ -201,7 +201,7 @@ if we add the day functionality our three files now look like this:
 	}
 
 	
-	project/res/user_actions.json:
+project/res/user_actions.json:
 
 	function getDateTime() {
 	    return new Date().toString().substring(16,24);
@@ -224,8 +224,7 @@ if we add the day functionality our three files now look like this:
 	    }
 	};
 
-
-	project/res/script.txt
+project/res/script.txt
 
 	{
 	@root_state
@@ -249,11 +248,12 @@ if we add the day functionality our three files now look like this:
 # Part IV: Setup on heroku :
 
 Once you have created this application, deploying to heroku is as simple as :
+
+
 heroku login //login with your heroku credentials
 git init
 heroku create
 git commit -m "initial commit"
 git push heroku master //make an initial push so heroku detects node configuration
-
 heroku buildpacks:add --index 1 https://github.com/ddollar/heroku-buildpack-apt.git
 
