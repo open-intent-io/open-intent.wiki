@@ -249,11 +249,10 @@ project/res/script.txt
 
 Once you have created this application, deploying to heroku is as simple as :
 
-
-heroku login //login with your heroku credentials
-git init
-heroku create
-git commit -m "initial commit"
-git push heroku master //make an initial push so heroku detects node configuration
-heroku buildpacks:add --index 1 https://github.com/ddollar/heroku-buildpack-apt.git
+     heroku login //login with your heroku credentials
+     git init
+     heroku create
+     git commit -m "initial commit"
+     git push heroku master //make an initial push so heroku detects node configuration
+     heroku buildpacks:add --index 1 https://github.com/ddollar/heroku-buildpack-apt.git
 
