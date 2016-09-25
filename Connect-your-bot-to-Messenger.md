@@ -23,7 +23,7 @@ To deploy **ngrok** you can download the binary from the [website](https://ngrok
 and you'll see the following screen that informs you that your port 5000 on localhost is accessible via https://cd33c0c4.ngrok.io from the outside world.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/ngrok.png" alt="Ngrok"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/ngrok.png" alt="Ngrok"/>
 </p>
 
 
@@ -33,13 +33,13 @@ and you'll see the following screen that informs you that your port 5000 on loca
 Facebook requires you create a Facebook page that will be the identity of your bot. You can do it from your Facebook account.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/create_fb_page.png" alt="Create Facebook page"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/create_fb_page.png" alt="Create Facebook page"/>
 </p>
 
 Then go to the Facebook developer page at https://developers.facebook.com to create a new Facebook App.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/create_fb_app.png" alt="Create Facebook app"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/create_fb_app.png" alt="Create Facebook app"/>
 </p>
 
 When you are done you have everything you need to set everything up with your bot.
@@ -51,13 +51,13 @@ When you are done you have everything you need to set everything up with your bo
 To plug your bot you need to subscribe to a webhook so that your user messages goes to the bot via your **ngrok** tunnel.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/fb_menu.png" alt="Facebook menu"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/fb_menu.png" alt="Facebook menu"/>
 </p>
 
 Add a subscription to a page and configure the webhook with your **ngrok** URL to which you append **/messenger/chat** as in the example. While subscribing, Facebook asks you to set a token. You can type anything you want as long as you remember it because you'll need it in few minutes.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/subscribe_webhook.png" alt="Subscribe to webhook"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/subscribe_webhook.png" alt="Subscribe to webhook"/>
 </p>
 
 # Connect the open-intent bot to your Facebook App
@@ -69,13 +69,13 @@ MESSENGER_VALIDATION_TOKEN is the token you set during the subscription.
 MESSENGER_APP_SECRET is in the dashboard page. You must unhide the field to see it.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/fb_app.png" alt="Facebook App dashboard"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/fb_app.png" alt="Facebook App dashboard"/>
 </p>
 
 And MESSENGER_PAGE_ACCESS_TOKEN is in the Messenger page accessible from the **Messenger** menu.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/page_access_token.png" alt="Facebook page access token"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/page_access_token.png" alt="Facebook page access token"/>
 </p>
 
 The tokens are now saved in the config and the subscription on Facebook side is enabled as shown in the screenshot above. You're bot is now configured to work on Messenger. You can easily talk to it from the Facebook page to test.
