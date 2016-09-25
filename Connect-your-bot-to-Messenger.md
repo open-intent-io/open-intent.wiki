@@ -1,7 +1,7 @@
 In this tutorial, we'll go through the entire process to plug your bot to Messenger.
 
 <p align="center">
-  <img src="https://github.com/open-intent-io/open-intent/blob/boost-static/doc/img/facebook.png" alt="Facebook"/>
+  <img src="https://github.com/open-intent-io/open-intent/blob/master/doc/img/facebook.png" alt="Facebook"/>
 </p>
 
 # Make your host accessible by Facebook
